@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Справочник стран{% endblock %}
+
+{% block content %}
+<div class="uk-container uk-margin-top">
+    <!-- Заголовок и статистика -->
+    <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-bottom">
+        <div>
+            <h1 class="uk-heading-medium">Справочник стран</h1>
+            <p class="uk-text-muted">Найдено стран: {{ total_countries }}</p>
+        </div>
+        <a href="{% url 'countries:advanced_search' %}" class="uk-button uk-button-primary">
+            Расширенный поиск
+        </a>
+    </div>
+
+    <!-- Форма простого поиска -->
+    <div class="uk-card uk-card-default uk-card-body uk-margin-bottom">
+        <form method="get" class="uk-form-stacked">
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-3-4@m">
+                    {{ form.query }}
+                </div>
+                <div class="uk-width-1-4@m">
+                    <button type="submit" class="uk-button uk-button-primary uk-width-1-1">
+                        Найти
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Сетка карточек стран -->
+    {% if countries %}
+    <div class="uk-child-width-1-2@m uk-child-width-1-3@l" uk-grid>
+        {% for country in countries %}
+        <div>
+            <div class="uk-card uk-card-default uk-card-hover">
+                <div class="uk-card-header">
+                    <h3 class="uk-card-title uk-margin-remove-bottom">{{ country.name }}</h3>
+                    <p class="uk-text-meta uk-margin-remove-top">
+                        {{ country.get_continent_display }}
+                    </p>
+                </div>
+                <div class="uk-card-body">
+                    <ul class="uk-list uk-list-divider">
+                        <li>
+                            <span class="uk-text-bold">Столица:</span> 
+                            {{ country.capital }}
+                        </li>
+                        <li>
+                            <span class="uk-text-bold">Население:</span> 
+                            {{ country.population|floatformat:0 }} чел.
+                        </li>
+                        <li>
+                            <span class="uk-text-bold">Площадь:</span> 
+                            {{ country.area|floatformat:0 }} км²
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Сообщение если стран не найдено -->
+    <div class="uk-text-center uk-padding-large">
+        <span uk-icon="icon: world; ratio: 3" class="uk-text-muted"></span>
+        <h3 class="uk-text-muted">Страны не найдены</h3>
+        <p class="uk-text-muted">Попробуйте изменить параметры поиска</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

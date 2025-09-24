@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Справочник стран{% endblock %}</title>
+    <!-- UIKit 3 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.19.2/dist/css/uikit.min.css" />
+    <style>
+        .uk-card-hover:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="uk-navbar-container" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="{% url 'countries:country_list' %}">
+                🌍 Справочник стран
+            </a>
+        </div>
+        <div class="uk-navbar-right">
+            <ul class="uk-navbar-nav">
+                <li class="{% if request.resolver_match.url_name == 'country_list' %}uk-active{% endif %}">
+                    <a href="{% url 'countries:country_list' %}">Главная</a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'advanced_search' %}uk-active{% endif %}">
+                    <a href="{% url 'countries:advanced_search' %}">Расширенный поиск</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основное содержимое -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Футер -->
+    <footer class="uk-section uk-section-secondary uk-section-small">
+        <div class="uk-container">
+            <p class="uk-text-center uk-text-small">
+                © 2025 Справочник стран. Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+    <!-- UIKit 3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.2/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.2/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>
